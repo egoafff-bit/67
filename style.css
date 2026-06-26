@@ -1,0 +1,1027 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    user-select: none;
+    -webkit-user-select: none;
+}
+
+
+
+/* Красивый градиентный фон. Можно заменить на картинку, раскомментировав строку ниже */
+#background-overlay {
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 100%;
+    /* background: url('img/background.jpg') no-repeat center center/cover; */
+    background: radial-gradient(circle at center, #1f1135 0%, #0b0813 100%);
+    z-index: -1;
+}
+
+#game-container {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    height: 100vh;
+    padding: 20px;
+    position: relative;
+}
+
+/* Верхняя панель счета */
+.score-board {
+    text-align: center;
+    background: rgba(255, 255, 255, 0.03);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    padding: 15px;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    max-width: 400px;
+    margin: 0 auto;
+    width: 100%;
+}
+
+.score-title {
+    font-size: 0.8rem;
+    letter-spacing: 3px;
+    color: #8a8ab5;
+    margin-bottom: 5px;
+}
+
+
+
+.stats-mini {
+    font-size: 0.9rem;
+    color: #b3b3db;
+    margin-top: 5px;
+}
+
+/* Центральная часть с Жигулем */
+#center-panel {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-grow: 1;
+}
+
+
+#car-img {
+    width: 85%;
+    height: auto;
+    pointer-events: none;
+    filter: drop-shadow(0 10px 15px rgba(0,0,0,0.5));
+}
+
+
+
+
+
+
+
+/* Стилизация Модальных Окон */
+.modal {
+    display: none; /* Скрыто по умолчанию */
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background-color: rgba(5, 5, 10, 0.85);
+    backdrop-filter: blur(8px);
+    z-index: 1000;
+    justify-content: center;
+    align-items: center;
+    animation: fadeIn 0.2s ease-out;
+}
+
+.modal-content {
+    background: #16162a;
+    border: 2px solid #32325d;
+    width: 90%;
+    max-width: 450px;
+    height: 70vh;
+    border-radius: 25px;
+    display: flex;
+    flex-direction: column;
+    padding: 20px;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.8);
+    animation: slideUp 0.3s cubic-bezier(0.1,-0.1, 0.1, 1.2);
+}
+
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    border-bottom: 1px solid #32325d;
+    padding-bottom: 10px;
+}
+
+.modal-header h2 {
+    font-size: 1.2rem;
+    color: #00ffcc;
+}
+.close-btn {
+    font-size: 2rem;
+    cursor: pointer;
+    color: #8a8ab5;
+    transition: color 0.2s;
+}
+
+.close-btn:hover {
+    color: #e94560;
+}
+
+.upgrades-list {
+    overflow-y: auto;
+    flex-grow: 1;
+    padding-right: 5px;
+}
+
+/* Карточки товаров */
+.upgrade-item {
+    display: flex;
+    align-items: center;
+    background: #1f1f38;
+    margin-bottom: 12px;
+    padding: 12px;
+    border-radius: 16px;
+    border: 1px solid #2d2d4f;
+    cursor: pointer;
+    transition: transform 0.1s, background-color 0.2s, border-color 0.2s;
+}
+
+.upgrade-item:hover {
+    background: #252545;
+    border-color: #00ffcc;
+}
+
+.upgrade-item:active {
+    transform: scale(0.97);
+}
+
+.upgrade-icon {
+    width: 55px;
+    height: 55px;
+    object-fit: contain;
+    margin-right: 15px;
+    background: rgba(255,255,255,0.05);
+    border-radius: 12px;
+    padding: 3px;
+}
+
+.upgrade-info {
+    flex-grow: 1;
+}
+
+.upgrade-name {
+    font-size: 0.95rem;
+    font-weight: bold;
+    color: #fff;
+}
+
+.upgrade-cost {
+    color: #f1c40f;
+    font-size: 0.85rem;
+    margin-top: 4px;
+    font-weight: bold;
+}
+
+/* Всплывающий текст клика */
+.floating-text {
+    position: absolute;
+    color: #00ffcc;
+    font-size: 32px;
+    font-weight: 900;
+    pointer-events: none;
+    text-shadow: 0 0 8px rgba(0,255,204,0.6), 0 2px 4px rgba(0,0,0,0.8);
+    animation: floatUp 0.8s cubic-bezier(0.18, 0.89, 0.32, 1.28) forwards;
+    z-index: 2000;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; } to { opacity: 1; }
+}
+
+@keyframes slideUp {
+    from { transform: translateY(50px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+}
+
+@keyframes floatUp {
+    0% { opacity: 1; transform: translateY(0) scale(0.8) rotate(-10deg); }
+    50% { transform: translateY(-60px) scale(1.2) rotate(5deg); }
+    100% { opacity: 0; transform: translateY(-120px) scale(1) rotate(0deg); }
+}
+
+/* Скролл */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: #32325d; border-radius: 10px; }
+::-webkit-scrollbar-thumb:hover { background: #00ffcc; }
+/* Контейнер для главной монетки и счета */
+.score-container-main {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px; /* Расстояние между монеткой и цифрами */
+}
+
+/* Большая монетка вверху */
+.main-coin-icon {
+    width: 50px;
+    height: 50px;
+    object-fit: contain;
+    filter: drop-shadow(0 0 256px rgba(241, 196, 15, 0.5));
+}
+
+/* Маленькая монетка внутри карточек магазина */
+.shop-coin-icon {
+    width: 36px;
+    height: 36px;
+    object-fit: contain;
+    vertical-align: middle;
+    margin-right: 4px;
+    margin-bottom: 2px; /* Легкое смещение для идеального выравнивания по центру текста */
+}
+
+/* Стилизуем строку стоимости в магазине, чтобы текст и монетка были на одной линии */
+.upgrade-cost {
+    display: flex;
+    align-items: center;
+    color: #f1c40f;
+    font-size: 0.85rem;
+    margin-top: 4px;
+    font-weight: bold;
+}
+#background-overlay {
+    position: absolute;
+    top: 0; 
+    left: 0; 
+    width: 100%; 
+    height: 100%;
+    /* Подключаем нашу картинку гаража */
+    background: url('img/background.jpg') no-repeat center center/cover;
+    /* Затемняем фон на 40%, чтобы белые буквы счета и кнопок не сливались с гаражом */
+    filter: brightness(0.6);
+    z-index: -1;
+}
+/* Золотая кнопка для ачивок */
+.nav-btn-gold {
+    background: linear-gradient(135deg, #f1c40f 0%, #d4af37 100%);
+    color: #111;
+    box-shadow: 0 5px 15px rgba(241, 196, 15, 0.3);
+}
+.nav-btn-gold:hover {
+    box-shadow: 0 8px 20px rgba(241, 196, 15, 0.5);
+}
+
+/* Всплывающее уведомление (Toast) */
+.toast {
+    position: fixed;
+    top: -100px; /* Спрятано выше экрана */
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(26, 26, 46, 0.95);
+    border: 2px solid #f1c40f;
+    border-radius: 15px;
+    padding: 12px 25px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    z-index: 9999;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+    transition: top 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    backdrop-filter: blur(5px);
+    width: 90%;
+    max-width: 350px;
+}
+.toast.show {
+    top: 20px; /* Выезжает сверху */
+}
+.toast-title {
+    font-size: 0.8rem;
+    color: #f1c40f;
+    font-weight: bold;
+}
+#toast-desc {
+    font-size: 1rem;
+    color: #fff;
+}
+
+/* Карточки ачивок в списке */
+.achievement-item {
+    display: flex;
+    align-items: center;
+    background: #151525;
+    border: 1px solid #252545;
+    padding: 12px;
+    margin-bottom: 10px;
+    border-radius: 15px;
+    opacity: 0.5; /* Полупрозрачные, если не заблокированы */
+    transition: all 0.3s;
+}
+.achievement-item.unlocked {
+    opacity: 1;
+    border-color: #f1c40f;
+    background: linear-gradient(90deg, #1f1f38 0%, #1a1530 100%);
+    box-shadow: 0 0 10px rgba(241, 196, 15, 0.1);
+}
+.ach-icon {
+    font-size: 2rem;
+    margin-right: 15px;
+}
+.ach-title {
+    font-weight: bold;
+    font-size: 1rem;
+    color: #fff;
+}
+.achievement-item.unlocked .ach-title {
+    color: #f1c40f;
+}
+.ach-desc {
+    font-size: 0.8rem;
+    color: #8a8ab5;
+    margin-top: 2px;
+}
+.ach-reward {
+    font-size: 0.75rem;
+    color: #00ffcc;
+    margin-top: 3px;
+}
+/* Маленькая квадратная кнопка шестеренки */
+.nav-btn-gear {
+    flex: 0 0 60px !important; /* Не дает кнопке растягиваться */
+    background: linear-gradient(135deg, #4e54c8 0%, #3f4441 100%);
+    box-shadow: 0 5px 15px rgba(78, 84, 200, 0.3);
+}
+
+/* Контейнер настроек */
+.settings-body {
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+    padding-top: 10px;
+}
+
+.setting-item {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.setting-item label {
+    font-size: 1rem;
+    color: #b3b3db;
+    display: flex;
+    justify-content: space-between;
+}
+
+.setting-item label span {
+    color: #00ffcc;
+    font-weight: bold;
+}
+
+/* Красивые ползунки */
+.setting-item input[type="range"] {
+    appearance: none; /* Современный стандарт (убирает дефолтный стиль везде) */
+    -webkit-appearance: none; /* Для старых версий Safari и Chrome */
+    -moz-appearance: none; /* Для Firefox */
+    width: 100%;
+    height: 8px;
+    background: #252545;
+    border-radius: 5px;
+    outline: none;
+}
+
+.setting-item input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: #00ffcc;
+    cursor: pointer;
+    box-shadow: 0 0 10px rgba(0, 255, 204, 0.5);
+    transition: transform 0.1s;
+}
+
+.setting-item input[type="range"]::-webkit-slider-thumb:active {
+    transform: scale(1.2);
+}
+/* Делаем контейнер машины относительным, чтобы кнопка Бонуса привязалась к нему, а не к балансу */
+#car-container {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Вставьте или замените эти свойства в style (10).css */
+
+body {
+    background-color: #121212;
+    /* Можно поставить бесшовную пиксельную текстуру грязи или камня на фон */
+    /* background: url('img/pixel_dirt.png') repeat; */
+}
+
+/* Цвет главного счета (светло-голубой, под алмаз) */
+#score {
+    font-size: 3.2rem; /*[span_41](start_span)[span_41](end_span) */
+    font-weight: 900; /*[span_42](start_span)[span_42](end_span) */
+    color: #55ffff; 
+    text-shadow: 0 0 15px rgba(85, 255, 255, 0.5);
+}
+
+/* Кнопка клика (делаем круглой) */
+#car-button {
+    background: rgba(255, 255, 255, 0.05);
+    border: 4px solid #3c3c3c; 
+    border-radius: 50%; /* Именно 50% делает из квадрата идеальный круг */
+    width: 280px;
+    height: 280px;
+    overflow: hidden; /* Чтобы углы картинки случайно не вылезли за круг */
+    
+    /* Делаем содержимое внутри кнопки по центру */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    
+    transition: transform 0.15s cubic-bezier(0.175, 0.885, 0.32, 1.275), border-color 0.15s, box-shadow 0.15s;
+}
+
+/* Эффект при нажатии на круглую черемшу */
+#car-button:active {
+    transform: scale(0.95); /* Равномерно уменьшаем круг при клике */
+    border-color: #55ffff; /* Свечение алмаза при клике */
+    box-shadow: 0 0 30px rgba(85, 255, 255, 0.4);
+}
+
+/* Контейнер для нижних кнопок */
+#bottom-navigation {
+    display: flex;
+    justify-content: space-between;
+    gap: 8px; /* Небольшой отступ между кнопками */
+    width: 100%;
+    max-width: 450px; /* Ограничиваем ширину, чтобы на ПК кнопки не растягивались во весь экран */
+    margin: 0 auto;
+    padding-bottom: 10px; /* Отступ от самого низа экрана */
+}
+
+/* Стилизация кнопок под меню Minecraft */
+
+
+/* Базовые стили для всех нижних кнопок */
+.nav-btn {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    
+    border: 2px solid #000;
+    border-radius: 0px; /* Оставляем квадратными */
+    
+    padding: 8px 4px;
+    cursor: pointer;
+    transition: filter 0.1s ease; /* Плавное изменение яркости */
+}
+
+/* Размеры иконок */
+.btn-icon {
+    font-size: 1.2rem;
+    margin-bottom: 4px;
+    line-height: 1;
+    filter: drop-shadow(1px 1px 0px rgba(0,0,0,0.5)); /* Небольшая тень для эмодзи */
+}
+
+/* Стили текста (делаем белым для контраста на цветном фоне) */
+.btn-text {
+    font-size: 0.75rem;
+    font-weight: bold;
+    color: #ffffff;
+    text-shadow: 2px 2px 0px #000000; /* Четкий черный контур */
+    font-family: 'Courier New', Courier, monospace;
+}
+
+/* --- ИНДИВИДУАЛЬНЫЕ ЦВЕТА КНОПОК --- */
+
+/* 1. Свага (Алмазный / Голубой) */
+#bottom-navigation .nav-btn:nth-child(1) {
+    background: linear-gradient(to bottom, #55ffff 0%, #00aaaa 100%);
+    border-top-color: #aaffff; border-left-color: #aaffff;
+    border-bottom-color: #005555; border-right-color: #005555;
+}
+
+/* 2. Свэг (Изумрудный / Зеленый) */
+#bottom-navigation .nav-btn:nth-child(2) {
+    background: linear-gradient(to bottom, #55ff55 0%, #00aa00 100%);
+    border-top-color: #aaffaa; border-left-color: #aaffaa;
+    border-bottom-color: #005500; border-right-color: #005500;
+}
+
+/* 3. Опции (Аметистовый / Фиолетовый) */
+#bottom-navigation .nav-btn:nth-child(3) {
+    background: linear-gradient(to bottom, #ff55ff 0%, #aa00aa 100%);
+    border-top-color: #ffaaff; border-left-color: #ffaaff;
+    border-bottom-color: #550055; border-right-color: #550055;
+}
+
+/* 4. Ачивки (Золотой / Желто-оранжевый) */
+#bottom-navigation .nav-btn:nth-child(4) {
+    background: linear-gradient(to bottom, #ffaa00 0%, #cc7a00 100%);
+    border-top-color: #ffcc55; border-left-color: #ffcc55;
+    border-bottom-color: #663d00; border-right-color: #663d00;
+}
+
+/* 5. Скины (Редстоун / Красный) */
+#bottom-navigation .nav-btn:nth-child(5) {
+    background: linear-gradient(to bottom, #ff5555 0%, #aa0000 100%);
+    border-top-color: #ffaaaa; border-left-color: #ffaaaa;
+    border-bottom-color: #550000; border-right-color: #550000;
+}
+
+/* --- ЭФФЕКТЫ НАВЕДЕНИЯ И НАЖАТИЯ --- */
+
+/* При наведении кнопка становится светлее */
+.nav-btn:hover {
+    filter: brightness(1.2);
+}
+
+/* При нажатии кнопка темнеет и "вдавливается" */
+.nav-btn:active {
+    filter: brightness(0.85);
+    padding-top: 9px;
+    padding-bottom: 7px;
+    /* Инвертируем рамки: сверху темные, снизу светлые (имитация нажатия) */
+    border-top-color: rgba(0, 0, 0, 0.7) !important;
+    border-left-color: rgba(0, 0, 0, 0.7) !important;
+    border-bottom-color: rgba(255, 255, 255, 0.4) !important;
+    border-right-color: rgba(255, 255, 255, 0.4) !important;
+}
+
+#reward-ad-btn {
+    position: absolute;
+    bottom: -60px;
+    left: 50%;
+    transform: translateX(-50%);
+    
+    
+    /* Майнкрафтовский изумрудный стиль */
+    background: #55ff55;
+    background: linear-gradient(135deg, #55ff55 0%, #00aa00 100%);
+    
+    /* Толстая пиксельная рамка в стиле кнопок игры */
+    border: 3px solid #000000;
+    border-bottom: 6px solid #004400; /* Объемная нижняя грань */
+    border-radius: 0px; /* Никаких скруглений, только хардкорные кубы! */
+    
+    /* Паддинги и выравнивание контента внутри */
+    padding: 8px 16px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    
+    /* Шрифт и текст */
+    color: #ffffff;
+    font-family: 'Press Start 2P', monospace; font-size: 0.65rem;
+    font-size: 0.9rem;
+    font-weight: bold;
+    text-shadow: 2px 2px 0px #000000; /* Четкая черная тень у букв */
+    white-space: nowrap; /* Чтобы текст не переносился */
+    
+    cursor: pointer;
+    z-index: 10;
+    animation: pulseBtn 2.5s infinite ease-in-out;
+}
+
+/* Эффект при наведении — кнопка становится ярче */
+#reward-ad-btn:hover {
+    filter: brightness(1.1);
+}
+
+/* Эффект при нажатии — кнопка "вдавливается" */
+#reward-ad-btn:active {
+    transform: translateX(-50%) translateY(3px);
+    border-bottom-width: 3px; /* Уменьшаем нижнюю грань, имитируя клик */
+}
+
+/* Сглаженная анимация покачивания/пульсации */
+@keyframes pulseBtn {
+    0% { transform: translateX(-50%) scale(1); filter: drop-shadow(0 0 5px rgba(85, 255, 85, 0.4)); }
+    50% { transform: translateX(-50%) scale(1.03); filter: drop-shadow(0 0 15px rgba(85, 255, 85, 0.8)); }
+    100% { transform: translateX(-50%) scale(1); filter: drop-shadow(0 0 5px rgba(85, 255, 85, 0.4)); }
+}
+/* Контейнер мини-игры */
+.flappy-container {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+}
+
+/* Игровое поле */
+/* Игровое поле мини-игры */
+#flappyCanvas {
+    background: radial-gradient(circle at center, #2c1a4d 0%, #130b24 100%); 
+    border: 2px solid #00ffcc; 
+    border-radius: 12px; 
+    width: 100%; 
+    height: auto; 
+    cursor: pointer; 
+
+    /* Добавляем, чтобы пиксели не съезжали при изменении размеров окна */
+    object-fit: contain; 
+
+    image-rendering: -moz-crisp-edges; 
+    image-rendering: -webkit-crisp-edges; 
+    image-rendering: pixelated; 
+    image-rendering: crisp-edges; 
+}
+/* Кнопка перезапуска мини-игры */
+#flappy-restart-btn {
+    margin-top: 8px;
+    background: #00ffcc;
+    border: none;
+    padding: 8px;
+    border-radius: 10px;
+    color: #111;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+#flappy-restart-btn:hover {
+    background: #00b3ff;
+}
+.pixel-particle {
+    position: absolute;
+    background: #55ffff; /* Алмазный цвет */
+    box-shadow: 0 0 5px #00aaaa;
+    pointer-events: none;
+    z-index: 2500;
+    animation: particleGlow 0.6s cubic-bezier(0.1, 0.8, 0.3, 1) forwards;
+}
+
+@keyframes particleGlow {
+    0% { transform: translate(0, 0) scale(1) rotate(0deg); opacity: 1; }
+    100% { transform: translate(var(--x), var(--y)) scale(0) rotate(360deg); opacity: 0; }
+}
+.rgb-text {
+    background: linear-gradient(to right, #ff2400, #e81d62, #9c27b0, #3f51b5, #00bcd4, #4caf50, #ffeb3b, #ff9800, #ff2400);
+    background-size: 400% auto;
+    
+    /* Сначала пишем стандартное свойство, чтобы валидатор был доволен */
+    background-clip: text;
+    /* Затем пишем версию с префиксом для старых браузеров и Safari */
+    -webkit-background-clip: text;
+    
+    /* Это свойство останется с префиксом, так как стандартного аналога text-fill-color нет */
+    -webkit-text-fill-color: transparent;
+    
+    animation: rgbShift 4s linear infinite;
+}
+
+@keyframes rgbShift {
+    to { background-position: 400% center; }
+}
+/* --- КНОПКА РУЛЕТКИ --- */
+#roulette-btn {
+    background: linear-gradient(90deg, #ff007f, #7f00ff, #00ffff);
+    background-size: 300% 300%;
+    color: white;
+    border: 2px solid #fff;
+    padding: 10px 20px;
+    font-weight: bold;
+    font-family: 'Courier New', monospace;
+    cursor: pointer;
+    border-radius: 8px;
+    animation: gradientFlow 3s ease infinite, pulseBtn 2s infinite;
+    text-shadow: 1px 1px 2px #000;
+}
+
+@keyframes gradientFlow {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* --- КОЛЕСО ФОРТУНЫ --- */
+/* --- КОЛЕСО ФОРТУНЫ МЕГА-ДИЗАЙН --- */
+.roulette-container {
+    position: relative;
+    width: 280px;
+    height: 280px;
+    margin: 25px 0;
+    background: #000;
+    border-radius: 50%;
+    padding: 8px;
+    box-shadow: 0 0 25px rgba(0, 255, 204, 0.4), inset 0 0 20px rgba(0,0,0,0.8);
+}
+
+/* Изящная стрелка-указатель */
+.roulette-pointer {
+    position: absolute;
+    top: -22px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 34px;
+    color: #ffcc00;
+    z-index: 100;
+    filter: drop-shadow(0 2px 5px #000);
+    animation: pointerBounce 0.5s ease infinite alternate;
+}
+
+@keyframes pointerBounce {
+    0% { transform: translateX(-50% ) translateY(0); }
+    100% { transform: translateX(-50%) translateY(4px); }
+}
+
+#roulette-wheel {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    /* Пиксельные цвета секторов: Рэдстоун, Золото, Изумруд, Лазурит, Алмаз, Обсидиан */
+    background: conic-gradient(
+        #ff2222 0deg 60deg,    /* Сектор 1 */
+        #ffaa00 60deg 120deg,  /* Сектор 2 */
+        #55ff55 120deg 180deg, /* Сектор 3 */
+        #5555ff 180deg 240deg, /* Сектор 4 */
+        #55ffff 240deg 300deg, /* Сектор 5 */
+        #1c1124 300deg 360deg  /* Сектор 6 */
+    );
+    border: 4px solid #fff;
+    position: relative;
+    overflow: hidden;
+    /* Плавное замедление вращения по физической формуле кубического Безье */
+    transition: transform 4s cubic-bezier(0.1, 0.8, 0.25, 1);
+}
+
+/* Создаем черные пиксельные разделители между секторами */
+#roulette-wheel::before {
+    content: '';
+    position: absolute;
+    width: 100%; height: 100%;
+    top: 0; left: 0;
+    background: 
+        linear-gradient(90deg, transparent 49%, #000 49%, #000 51%, transparent 51%),
+        linear-gradient(30deg, transparent 49.3%, #000 49.3%, #000 50.7%, transparent 50.7%),
+        linear-gradient(150deg, transparent 49.3%, #000 49.3%, #000 50.7%, transparent 50.7%);
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+/* Центральная пиксельная кнопка-заглушка */
+#roulette-wheel::after {
+    content: '💎';
+    position: absolute;
+    width: 44px;
+    height: 44px;
+    background: #222;
+    border: 3px solid #ffcc00;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.1rem;
+    box-shadow: 0 0 10px #000;
+}
+
+/* Стилизация пиксельной кнопки запуска */
+#spin-btn {
+    background: #4cd964;
+    background: linear-gradient(to bottom, #52ff52 0%, #00aa00 100%);
+    border: 3px solid #000;
+    border-bottom: 6px solid #004400;
+    border-radius: 0px; /* Фирменный квадратный стиль */
+    padding: 14px;
+    color: #fff;
+    font-weight: bold;
+    font-family: 'Press Start 2P', monospace;
+    font-size: 0.75rem;
+    width: 100%;
+    text-shadow: 2px 2px 0px #000;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.4);
+    text-transform: uppercase;
+}
+
+#spin-btn:active {
+    border-bottom-width: 3px;
+    transform: translateY(3px);
+}
+
+/* --- МАГАЗИН СКИНОВ (Грид) --- */
+.skins-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+    overflow-y: auto;
+    padding-right: 5px;
+}
+.skin-item {
+    background: rgba(255,255,255,0.05);
+    border: 2px solid #5a5a5a;
+    border-radius: 10px;
+    padding: 10px;
+    text-align: center;
+    cursor: pointer;
+    transition: 0.3s;
+}
+.skin-item:hover { border-color: #00ffcc; background: rgba(0, 255, 204, 0.1); }
+.skin-item.active { border-color: #ffcc00; box-shadow: 0 0 15px rgba(255, 204, 0, 0.5); }
+.skin-icon { width: 64px; height: 64px; object-fit: contain; image-rendering: pixelated; }
+
+/* --- СЛУЧАЙНЫЕ СОБЫТИЯ --- */
+.flying-event {
+    position: absolute;
+    width: 60px;
+    height: 60px;
+    cursor: pointer;
+    z-index: 9999;
+    animation: floatEvent 4s linear forwards;
+    filter: drop-shadow(0 0 15px rgba(255,255,255,0.8));
+}
+.flying-event:active { transform: scale(0.8); }
+@keyframes floatEvent {
+    0% { transform: translateY(0) scale(1); opacity: 0; left: -10%; }
+    10% { opacity: 1; }
+    90% { opacity: 1; }
+    100% { transform: translateY(100px) scale(1.2); opacity: 0; left: 110%; }
+}
+.event-toast {
+    position: absolute;
+    top: 20%;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(0,0,0,0.8);
+    border: 2px solid #00ffcc;
+    padding: 10px 20px;
+    color: #fff;
+    font-weight: bold;
+    border-radius: 8px;
+    opacity: 0;
+    transition: opacity 0.3s;
+    pointer-events: none;
+    z-index: 10000;
+}
+
+/* --- ВСПЫШКА ЭВОЛЮЦИИ --- */
+#evolution-flash {
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: #fff;
+    z-index: 100000;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.5s ease-out;
+}
+#spin-ad-btn {
+    display: block; /* Теперь кнопка всегда видна изначально */
+    background: linear-gradient(to bottom, #ffaa00 0%, #cc7a00 100%);
+    border: 3px solid #000;
+    border-bottom: 6px solid #4a2d00;
+    border-radius: 0px; /* Квадратный майнкрафт-стиль */
+    padding: 14px;
+    color: #fff;
+    font-weight: bold;
+    font-family: 'Press Start 2P', monospace;
+    font-size: 0.75rem;
+    width: 100%;
+    text-shadow: 2px 2px 0px #000;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.4);
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: none;
+}
+
+#spin-ad-btn:hover {
+    filter: brightness(1.1);
+}
+
+#spin-ad-btn:active {
+    border-bottom-width: 3px;
+    transform: translateY(3px);
+}
+/* Контейнер чата */
+#fake-chat-box {
+    position: fixed;
+    bottom: 85px; /* Висит чуть выше нижних кнопок */
+    right: 20px;
+    width: 280px;
+    height: 350px;
+    background: rgba(22, 22, 42, 0.85);
+    backdrop-filter: blur(8px);
+    border: 2px solid #32325d;
+    border-radius: 12px;
+    display: none; /* Скрыт по умолчанию */
+    flex-direction: column;
+    z-index: 500;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.8);
+    animation: slideUp 0.3s ease-out;
+}
+
+/* Шапка чата */
+.chat-header {
+    background: #1f1f38;
+    padding: 10px;
+    color: #00ffcc;
+    font-weight: bold;
+    font-size: 0.85rem;
+    border-bottom: 2px solid #32325d;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-top-left-radius: 10px;
+    border-top-right-radius: 10px;
+}
+
+.chat-close {
+    color: #ff5555;
+    font-size: 1.2rem;
+    cursor: pointer;
+}
+
+/* Область сообщений */
+#chat-messages {
+    flex-grow: 1;
+    padding: 10px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+/* Отдельное сообщение */
+.chat-msg-row {
+    font-size: 0.8rem;
+    color: #e0e0e0;
+    line-height: 1.3;
+    animation: fadeIn 0.3s;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.chat-name {
+    font-weight: bold;
+    color: #f1c40f; /* Золотой цвет ников */
+    margin-right: 5px;
+}
+
+.chat-msg-text {
+    color: #ffffff;
+}
+/* Область ввода сообщения */
+.chat-input-area {
+    display: flex;
+    padding: 8px;
+    background: #16162a;
+    border-top: 1px solid #32325d;
+    border-bottom-left-radius: 10px;
+    border-bottom-right-radius: 10px;
+}
+
+#chat-user-input {
+    flex-grow: 1;
+    background: #0b0813;
+    border: 1px solid #32325d;
+    color: #fff;
+    padding: 6px 10px;
+    border-radius: 5px;
+    outline: none;
+    font-family: 'Courier New', Courier, monospace;
+    font-size: 0.8rem;
+}
+
+#chat-user-input::placeholder {
+    color: #5a5a7a;
+}
+
+#chat-user-input:focus {
+    border-color: #00ffcc;
+}
+
+/* Кнопка отправки */
+#chat-send-btn {
+    background: #00ffcc;
+    border: none;
+    color: #111;
+    padding: 0 12px;
+    margin-left: 8px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: background 0.2s, transform 0.1s;
+}
+
+#chat-send-btn:hover {
+    background: #55ffff;
+}
+
+#chat-send-btn:active {
+    transform: scale(0.9);
+}
+
+/* Специальное выделение для сообщений игрока */
+.chat-name-player {
+    font-weight: bold;
+    color: #55ff55; /* Ярко-зеленый цвет для игрока */
+    text-shadow: 0 0 8px rgba(85, 255, 85, 0.8); /* Неоновое свечение */
+    margin-right: 5px;
+}

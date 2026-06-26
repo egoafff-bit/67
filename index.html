@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <script src="https://unpkg.com/@vkontakte/vk-bridge/dist/browser.min.js"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Симулятор 67 черемши 42</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div id="background-overlay"></div>
+
+    <div id="achievement-toast" class="toast">
+        <div class="toast-icon">🏆</div>
+        <div class="toast-text">
+            <div class="toast-title">Достижение разблокировано!</div>
+            <div id="toast-desc">Название ачивки</div>
+        </div>
+    </div>
+
+    <div id="game-container">
+        <div class="score-board">
+            <div class="score-container-main">
+                <img src="img/coin.png" alt="coin" class="main-coin-icon">
+                <span id="score">0</span>
+            </div>
+            <div class="stats-mini">
+                <span>Клик: +<span id="click-power-display">1</span></span> | 
+                <span>Авто: +<span id="auto-rate-display">0</span>/с</span>
+            </div>
+        </div>
+
+
+
+        
+<div id="event-notification" class="event-toast"></div>
+
+<div style="display: flex; justify-content: center; width: 100%; margin-top: 15px; margin-bottom: 5px;">
+    <button id="roulette-btn" onclick="openModal('roulette-modal')">🎰 Колесо Фортуны</button>
+</div>
+
+       <div id="center-panel">
+            <div id="car-container">
+                <!-- Кнопка Бонуса теперь живет прямо внутри контейнера с машиной -->
+                <button id="reward-ad-btn" onclick="showRewardedAd()">
+                    📺 БОНУС +<span id="reward-bonus-amount">500</span> $
+                </button>
+
+                <button id="car-button">
+    <img src="img/cheremsha_1.png" alt="Черемша" id="car-img">
+</button>
+            </div>
+        </div>
+
+        
+
+       <div id="bottom-navigation">
+    <button class="nav-btn" onclick="openModal('auto-modal')">
+        <span class="btn-icon">🖥️</span>
+        <span class="btn-text">Свага</span>
+    </button>
+    <button class="nav-btn" onclick="openModal('click-modal')">
+        <span class="btn-icon">🛠️</span>
+        <span class="btn-text">Свэг</span>
+    </button>
+    <button class="nav-btn" onclick="openModal('settings-modal')">
+        <span class="btn-icon">⚙️</span>
+        <span class="btn-text">Опции</span>
+    </button>
+    <button class="nav-btn" onclick="openModal('achievements-modal')">
+        <span class="btn-icon">🏆</span>
+        <span class="btn-text">Ачивки</span>
+    </button>
+    <button class="nav-btn" onclick="openModal('skins-modal')">
+        <span class="btn-icon">🎨</span>
+        <span class="btn-text">Скины</span>
+    </button>
+    <button class="nav-btn" onclick="toggleChat()">
+    <span class="btn-icon">💬</span>
+    <span class="btn-text">Чат</span>
+</button>
+</div>
+
+    <div id="settings-modal" class="modal">
+        <div class="modal-content" style="height: 85vh; max-width: 480px;"> <div class="modal-header">
+                <h2>⚙️ Настройки и Мини-игра</h2>
+                <span class="close-btn" onclick="closeModal('settings-modal')">&times;</span>
+            </div>
+            
+<div class="settings-body">
+    <div class="setting-item">
+        <label>Музыка (Громкость): <span id="music-vol-txt">30%</span></label>
+        <input type="range" id="volume-music" min="0" max="1" step="0.05" value="0.3">
+    </div>
+    <div class="setting-item">
+        <label>Эффекты (Громкость): <span id="sfx-vol-txt">70%</span></label>
+        <input type="range" id="volume-sfx" min="0" max="1" step="0.05" value="0.7">
+    </div>
+
+    <div style="margin-top: 10px; width: 100%;">
+        <button id="rate-game-btn" onclick="rateGameAndReward()" style="
+            width: 100%;
+            background: linear-gradient(to bottom, #ff55ff 0%, #aa00aa 100%);
+            border: 3px solid #000;
+            border-bottom: 6px solid #4a004a;
+            color: #fff;
+            font-family: 'Press Start 2P', monospace;
+            font-size: 0.65rem;
+            padding: 12px;
+            cursor: pointer;
+            text-shadow: 2px 2px 0px #000;
+            text-transform: uppercase;
+        ">⭐ Оценить игру (+5000 $)</button>
+    </div>
+
+    <hr style="border: 1px solid #32325d; margin: 10px 0;">
+
+                <div class="flappy-container">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 5px;">
+                        <span style="font-weight: bold; color: #f1c40f;">🕹️ ФЛАППИ БРДЫЩ</span>
+                        <span style="font-size: 0.9rem; color: #fff;">Счет: <span id="flappy-score">0</span></span>
+                    </div>
+                    <canvas id="flappyCanvas" width="400" height="220"></canvas>
+                    <button id="flappy-restart-btn" onclick="restartFlappy()">Старт / Сброс</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+
+    <div id="auto-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Свага</h2>
+                <span class="close-btn" onclick="closeModal('auto-modal')">&times;</span>
+            </div>
+            <div id="auto-upgrades" class="upgrades-list"></div>
+        </div>
+    </div>
+
+    <div id="click-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Свэг</h2>
+                <span class="close-btn" onclick="closeModal('click-modal')">&times;</span>
+            </div>
+            <div id="click-upgrades" class="upgrades-list"></div>
+        </div>
+    </div>
+
+    <div id="achievements-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>🏆 Твои Достижения</h2>
+                <span class="close-btn" onclick="closeModal('achievements-modal')">&times;</span>
+            </div>
+            <div id="achievements-list" class="upgrades-list"></div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+
+    <div id="roulette-modal" class="modal">
+        <div class="modal-content" style="align-items: center; justify-content: center; height: auto;">
+            <div class="modal-header" style="width: 100%;">
+                <h2>🎰 Рекламная Рулетка</h2>
+                <span class="close-btn" onclick="closeModal('roulette-modal')">&times;</span>
+            </div>
+            <div class="roulette-container">
+                <div class="roulette-pointer">▼</div>
+                <div id="roulette-wheel"></div>
+            </div>
+            
+            <div style="width: 100%; display: flex; flex-direction: column; gap: 10px;">
+                <button id="spin-ad-btn" onclick="spinRoulette()">📺 Крутить за рекламу</button>
+            </div>
+        </div>
+    </div>
+        
+        <div style="width: 100%; display: flex; flex-direction: column; gap: 10px;">
+            <button id="spin-ad-btn" onclick="spinRoulette(true)" style="background: linear-gradient(to bottom, #ffaa00 0%, #cc7a00 100%); display: none;">📺 Крутить за рекламу</button>
+        </div>
+    </div>
+</div>
+<div id="skins-modal" class="modal">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h2>🎨 Кастомизация черемши</h2>
+            <span class="close-btn" onclick="closeModal('skins-modal')">&times;</span>
+        </div>
+        <div id="skins-list" class="skins-grid"></div>
+    </div>
+</div>
+
+<div id="evolution-flash"></div>
+
+<!-- Окно фейкового чата -->
+<div id="fake-chat-box">
+    <div class="chat-header">
+        <span>🌐 Global Chat (Онлайн: 42)</span>
+        <span class="chat-close" onclick="toggleChat()">&times;</span>
+    </div>
+    
+    <div id="chat-messages">
+        <!-- Сюда будут падать сообщения -->
+    </div>
+
+    <!-- НОВОЕ: Поле для ввода сообщения -->
+    <div class="chat-input-area">
+        <input type="text" id="chat-user-input" placeholder="Написать в чат..." maxlength="60">
+        <button id="chat-send-btn" onclick="sendUserMessage()">➤</button>
+    </div>
+</div>
+</body>
+</html>
